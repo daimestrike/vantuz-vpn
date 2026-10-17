@@ -30,6 +30,8 @@ import 'package:hiddify/features/window/notifier/window_notifier.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/riverpod_observer.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:hiddify/vantuz/vantuz_failover.dart';
+import 'package:hiddify/vantuz/vantuz_profile_sync.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -116,6 +118,11 @@ Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async
     () => container.read(chainProfileNotifierProvider(ChainType.unblocker).future),
   );
   await _safeInit("hiddify-core", () => container.read(hiddifyCoreServiceProvider).init());
+
+  // Vantuz: no intro, one built-in profile, and automatic failover between servers.
+  await container.read(Preferences.introCompleted.notifier).update(true);
+  await _safeInit("vantuz profile", () => container.read(vantuzProfileSyncProvider).start(), timeout: 10000);
+  container.listen(vantuzFailoverProvider, (_, _) {});
 
   // Eagerly listen to activeProxyNotifierProvider to force synchronous evaluation in microtasks,
   // avoiding lazy build-phase flushes and sibling dependency collisions on the Home page.

@@ -14,7 +14,8 @@ class GoRouterNotifer extends _$GoRouterNotifer {
   static final rConfig = ValueNotifier<RoutingConfig>(loadingConfig);
   @override
   GoRouter build() {
-    ref.listen(routingConfigNotifierProvider, (_, next) => rConfig.value = next);
+    // fireImmediately: a config that is ready on the first build (the Vantuz one) would otherwise never be applied.
+    ref.listen(routingConfigNotifierProvider, (_, next) => rConfig.value = next, fireImmediately: true);
     return GoRouter.routingConfig(
       initialLocation: '/home',
       navigatorKey: rootNavKey,

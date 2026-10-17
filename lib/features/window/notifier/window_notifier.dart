@@ -12,8 +12,8 @@ import 'package:window_manager/window_manager.dart';
 
 part 'window_notifier.g.dart';
 
-const minimumWindowSize = Size(368, 568);
-const defaultWindowSize = Size(868, 668);
+const minimumWindowSize = Size(360, 600);
+const defaultWindowSize = Size(420, 720);
 
 @Riverpod(keepAlive: true)
 class WindowNotifier extends _$WindowNotifier with AppLogger {
@@ -55,7 +55,13 @@ class WindowNotifier extends _$WindowNotifier with AppLogger {
     loggy.debug("window state. silent start: ${silentStart ? "Enabled" : "Disabled"}");
 
     await windowManager.waitUntilReadyToShow(
-      WindowOptions(size: size, center: !isWindowVisible, minimumSize: minimumWindowSize),
+      WindowOptions(
+        size: size,
+        center: !isWindowVisible,
+        minimumSize: minimumWindowSize,
+        // Vantuz: content runs edge to edge under the traffic lights on macOS.
+        titleBarStyle: PlatformUtils.isMacOS ? TitleBarStyle.hidden : TitleBarStyle.normal,
+      ),
     );
     if (isWindowVisible) {
       await windowManager.setPosition(position);

@@ -1,9 +1,9 @@
-app_id: 6L903538-42B1-4596-G479-BJ779F21A65D
-publisher: Hiddify
-publisher_url: https://github.com/hiddify/hiddify-app
-display_name: Hiddify
+app_id: 89FE589D-1E5D-449A-95E2-692B294E0D69
+publisher: Vantuz VPN
+publisher_url: https://github.com/vantuz-vpn/vantuz-app
+display_name: Vantuz VPN
 create_desktop_icon: true
-install_dir_name: "{autopf64}\\Hiddify"
+install_dir_name: "{autopf64}\\VantuzVPN"
 setup_icon_file: windows\runner\resources\app_icon.ico
 locales:
   - ar

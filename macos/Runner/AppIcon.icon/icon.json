@@ -1,46 +1,34 @@
 {
   "fill" : {
-    "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+    "automatic-gradient" : "display-p3:0.22000,0.16000,0.55000,1.00000"
   },
   "groups" : [
     {
       "blend-mode" : "normal",
-      "blur-material" : 0.5,
       "hidden" : false,
       "layers" : [
         {
           "blend-mode" : "normal",
-          "fill" : {
-            "solid" : "display-p3:0.29348,0.36978,0.88111,1.00000"
-          },
           "glass" : true,
-          "image-name" : "logo.svg",
-          "name" : "logo",
-          "position" : {
-            "scale" : 10,
-            "translation-in-points" : [
-              0,
-              -14
-            ]
-          }
+          "image-name" : "mac_handle.svg",
+          "name" : "handle"
+        },
+        {
+          "blend-mode" : "normal",
+          "glass" : true,
+          "image-name" : "mac_cup.svg",
+          "name" : "cup"
         }
       ],
       "lighting" : "individual",
-      "position" : {
-        "scale" : 1,
-        "translation-in-points" : [
-          0,
-          0
-        ]
-      },
       "shadow" : {
         "kind" : "layer-color",
-        "opacity" : 0.8
+        "opacity" : 0.6
       },
       "specular" : true,
       "translucency" : {
         "enabled" : true,
-        "value" : 0.05
+        "value" : 0.2
       }
     }
   ],

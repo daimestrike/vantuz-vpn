@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="0.5" stop-color="#2A1B6E"/>
+      <stop offset="1" stop-color="#0B0B1E"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="512" cy="600" r="460">
+      <stop offset="0" stop-color="#FF4D9D" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FF4D9D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <g transform="translate(512 512) scale(0.84) translate(-512 -494)">
+<defs>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#E9EDFF"/>
+      <stop offset="1" stop-color="#B9C3EE"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A7A"/>
+      <stop offset="0.55" stop-color="#FF4D6D"/>
+      <stop offset="1" stop-color="#D61F5C"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E02A63"/>
+      <stop offset="1" stop-color="#A3164A"/>
+    </linearGradient>
+  </defs>
+  <rect x="470" y="150" width="84" height="470" rx="42" fill="url(#handle)"/>
+  <circle cx="512" cy="158" r="58" fill="url(#handle)"/>
+  <path d="M432 590 C432 590 302 638 284 752 C280 780 296 792 322 792 L702 792 C728 792 744 780 740 752 C722 638 592 590 592 590 Z" fill="url(#cup)"/>
+  <rect x="252" y="776" width="520" height="62" rx="31" fill="url(#rim)"/>
+  <path d="M378 676 C404 640 448 618 486 610" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="22" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

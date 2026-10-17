@@ -29,6 +29,7 @@ import 'package:hiddify/features/settings/overview/sections/routing_options_page
 import 'package:hiddify/features/settings/overview/sections/tls_tricks_page.dart';
 import 'package:hiddify/features/settings/overview/settings_page.dart';
 import 'package:hiddify/utils/utils.dart';
+import 'package:hiddify/vantuz/vantuz_home_page.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'routing_config_notifier.g.dart';
@@ -59,6 +60,15 @@ int getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String na
 class RoutingConfigNotifier extends _$RoutingConfigNotifier {
   @override
   RoutingConfig build() {
+    // Vantuz: a single screen with one button. Every other route, deep links included, lands on it.
+    return RoutingConfig(
+      redirect: (context, state) => state.matchedLocation == '/home' ? null : '/home',
+      routes: <RouteBase>[GoRoute(name: 'home', path: '/home', builder: (_, _) => const VantuzHomePage())],
+    );
+  }
+
+  // ignore: unused_element
+  RoutingConfig _hiddifyRoutes() {
     final isMobileBreakpoint = ref.watch(isMobileBreakpointProvider);
     final bool showProfilesAction;
     if (isMobileBreakpoint == true) {
