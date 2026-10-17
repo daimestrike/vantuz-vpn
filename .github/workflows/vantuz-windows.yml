@@ -1,0 +1,82 @@
+# Windows build of Vantuz VPN. Run by hand: gh workflow run vantuz-windows.yml
+# Produces two artifacts: a zip with the Release folder (VantuzVPN.exe) and an Inno Setup installer.
+# No signing, no releases: the repository is private and the build is for personal use.
+name: Vantuz Windows
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: vantuz-windows
+  cancel-in-progress: true
+
+env:
+  IS_GITHUB_ACTIONS: 1
+  CHANNEL: prod
+  FLUTTER_VERSION: '3.38.5'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Prepare (codegen, translations, hiddify-core)
+        run: make windows-prepare CHANNEL=prod
+
+      - name: Build
+        run: flutter build windows --release --target lib/main_prod.dart
+
+      - name: Zip Release folder
+        shell: pwsh
+        run: |
+          $release = "build\windows\x64\runner\Release"
+          Get-ChildItem $release -Recurse | Select-Object FullName
+          if (-not (Test-Path "$release\VantuzVPN.exe")) { throw "VantuzVPN.exe not found" }
+          New-Item -ItemType Directory -Path out -Force | Out-Null
+          Copy-Item $release -Destination out\VantuzVPN -Recurse
+          Compress-Archive -Path out\VantuzVPN -DestinationPath out\VantuzVPN-Windows-x64.zip
+          Remove-Item out\VantuzVPN -Recurse
+
+      - name: Upload zip
+        uses: actions/upload-artifact@v6
+        with:
+          name: VantuzVPN-Windows-x64-zip
+          path: out/VantuzVPN-Windows-x64.zip
+          retention-days: 7
+
+      - name: Install Inno Setup and fastforge
+        id: installer-deps
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          dart pub global activate fastforge
+
+      - name: Build installer
+        id: installer
+        if: steps.installer-deps.outcome == 'success'
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          dart pub global run fastforge package --platform windows --targets exe --skip-clean --build-target lib/main_prod.dart
+          $setup = Get-ChildItem dist -Recurse -Filter *.exe | Select-Object -First 1
+          if (-not $setup) { throw "installer not found in dist" }
+          Copy-Item $setup.FullName out\VantuzVPN-Windows-Setup-x64.exe
+
+      - name: Upload installer
+        if: steps.installer.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: VantuzVPN-Windows-Setup-x64
+          path: out/VantuzVPN-Windows-Setup-x64.exe
+          retention-days: 7

@@ -83,4 +83,7 @@ make windows-prepare CHANNEL=prod
 flutter build windows --release   # → build/windows/x64/runner/Release/VantuzVPN.exe
 ```
 
-Можно и без Windows-машины, через GitHub Actions (`.github/workflows/build.yml`) в приватном репозитории.
+Без Windows-машины собирается через GitHub Actions в приватном репозитории:
+`.github/workflows/vantuz-windows.yml` (запуск вручную: `gh workflow run vantuz-windows.yml`). Он выкладывает
+два артефакта: zip с папкой Release и установщик Inno Setup (fastforge, конфиг `windows/packaging/exe`).
+Остальные workflow апстрима убраны, чтобы не тратить минуты Actions.
