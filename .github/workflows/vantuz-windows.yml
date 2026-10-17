@@ -62,6 +62,8 @@ jobs:
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
           dart pub global activate fastforge
+          # fastforge's entry point is bin/main.dart, so `dart pub global run fastforge` misses it; use the installed shim
+          "$env:PUB_CACHE\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Build installer
         id: installer
@@ -69,7 +71,8 @@ jobs:
         continue-on-error: true
         shell: pwsh
         run: |
-          dart pub global run fastforge package --platform windows --targets exe --skip-clean --build-target lib/main_prod.dart
+          fastforge package --platform windows --targets exe --skip-clean --build-target lib/main_prod.dart
+          if ($LASTEXITCODE -ne 0) { throw "fastforge failed with exit code $LASTEXITCODE" }
           $setup = Get-ChildItem dist -Recurse -Filter *.exe | Select-Object -First 1
           if (-not $setup) { throw "installer not found in dist" }
           Copy-Item $setup.FullName out\VantuzVPN-Windows-Setup-x64.exe
