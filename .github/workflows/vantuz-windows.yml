@@ -1,4 +1,5 @@
-# Windows build of Vantuz VPN. Run by hand: gh workflow run vantuz-windows.yml
+# Windows build of Vantuz VPN. Run by hand:
+#   gh workflow run vantuz-windows.yml -R daimestrike/vantuz-vpn --ref vantuz
 # Produces two artifacts: a zip with the Release folder (VantuzVPN.exe) and an Inno Setup installer.
 # No signing, no releases: the repository is private and the build is for personal use.
 name: Vantuz Windows
